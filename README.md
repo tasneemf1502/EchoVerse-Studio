@@ -13,7 +13,11 @@
 - Switch between dark and light themes.
 - Install as a progressive web app and use its cached app shell offline after the first visit.
 
-## Get started
+## Live demo
+
+[Open EchoVerse Studio](https://tasneemf1502.github.io/EchoVerse-Studio/EchoVerse%20Studio.html)
+
+## Run locally
 
 No build step or package installation is required.
 
@@ -24,7 +28,7 @@ No build step or package installation is required.
    python -m http.server 8000
    ```
 
-3. Open [http://localhost:8000/EchoVerse%20Studio.html](http://localhost:8000/EchoVerse%20Studio.html) in a modern browser.
+3. While the server is running, open `http://localhost:8000/EchoVerse%20Studio.html` in a modern browser. This local address works only on your computer; use the live demo link above to access the hosted app.
 
 Serving the app over `localhost` enables service-worker features that may not work when opening the HTML file directly. Narration requires a browser with Web Speech API support and at least one suitable voice installed.
 
