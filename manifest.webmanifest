@@ -1,0 +1,32 @@
+{
+  "id": "./EchoVerse%20Studio.html",
+  "name": "EchoVerse Studio — Your words, in full voice",
+  "short_name": "EchoVerse",
+  "description": "Write, save, and listen to your stories in your own way.",
+  "lang": "en",
+  "start_url": "./EchoVerse%20Studio.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11101c",
+  "theme_color": "#11101c",
+  "icons": [
+    {
+      "src": "./echoverse-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./echoverse-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./echoverse-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

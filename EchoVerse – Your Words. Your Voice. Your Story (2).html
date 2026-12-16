@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EchoVerse – Your Words. Your Voice. Your Story.</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600&family=Noto+Sans+Kannada&family=Noto+Sans+Devanagari&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ee;--surface:#fff;--ink:#1c1840;--muted:#5b5778;--line:#d9d4e6;--brand:#2b2380;--brand-ink:#fff;--accent:#e8912d;--ok:#1b7f5c;--err:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13112b;--surface:#1d1a40;--ink:#f1eefc;--muted:#b5b0d4;--line:#3a3570;--brand:#f0b15a;--brand-ink:#1c1840;--accent:#8f86ff;--ok:#5fd4a4;--err:#ff8a80}}
+:root[data-theme="dark"]{--bg:#13112b;--surface:#1d1a40;--ink:#f1eefc;--muted:#b5b0d4;--line:#3a3570;--brand:#f0b15a;--brand-ink:#1c1840;--accent:#8f86ff;--ok:#5fd4a4;--err:#ff8a80}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html.big{font-size:125%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Figtree,system-ui,"Noto Sans Kannada","Noto Sans Devanagari",sans-serif}
+body.hc{--bg:#000;--surface:#000;--ink:#fff;--muted:#fff;--line:#fff;--brand:#ffe600;--brand-ink:#000;--accent:#ffe600}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 80px}
+header.hero{padding:44px 0 28px;display:grid;gap:14px}
+h1{font:800 clamp(2.4rem,9vw,4.2rem)/1 Fraunces,Georgia,serif;margin:0;letter-spacing:-.02em}
+.tag{font:600 1.25rem/1.3 Fraunces,Georgia,serif;margin:0}
+.sub{color:var(--muted);margin:0;max-width:52ch}
+.bars{display:flex;gap:4px;align-items:center;height:44px}
+.bars i{width:6px;border-radius:3px;background:var(--accent);height:30%;animation:bar 1.4s ease-in-out infinite}
+.bars i:nth-child(3n){background:var(--brand)}
+@keyframes bar{50%{height:100%}}
+body.calm .bars i,body.calm *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.bars i,*{animation:none!important;transition:none!important}}
+.demo{border:2px dashed var(--accent);border-radius:10px;padding:10px 14px;font-size:.92rem;margin:0 0 22px}
+section.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 18px}
+h2{font:800 1.35rem/1.2 Fraunces,Georgia,serif;margin:0 0 4px}
+.hint{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{font:inherit;color:inherit;text-align:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:16px 10px;cursor:pointer;transition:transform .15s,border-color .15s;min-height:64px}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card[aria-pressed="true"],.card[aria-selected="true"]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--bg));box-shadow:0 0 0 2px var(--brand)}
+.card b{display:block;font-size:1.25rem}
+.card small{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px}
+textarea,select,input[type=range]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:190px;resize:vertical;line-height:1.7}
+input[type=range]{padding:0;accent-color:var(--brand)}
+.btn{font:600 1rem Figtree,sans-serif;background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:13px 20px;min-height:48px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.95rem;margin-top:10px}
+.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:34px 14px;text-align:center;cursor:pointer}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--accent)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.status{min-height:1.5em;font-weight:600}
+.status.err{color:var(--err)}.status.ok{color:var(--ok)}
+.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:12px}
+.prog>div{height:100%;width:0;background:var(--accent);transition:width .3s}
+.a11y{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:8px}
+.a11y label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.a11y input{width:22px;height:22px;accent-color:var(--brand)}
+[hidden]{display:none!important}
+footer{color:var(--muted);font-size:.9rem;text-align:center;padding:20px 0}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="bars" aria-hidden="true"><i style="animation-delay:0s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.35s"></i></div>
+  <h1>EchoVerse</h1>
+  <p class="tag">Your Words. Your Voice. Your Story.</p>
+  <p class="sub">Turn text into spoken audio in English, Kannada, Hindi or Urdu. Type, paste, upload a text file, or speak.</p>
+</header>
+
+<p class="demo" role="note"><b>Demo mode.</b> This web version speaks with your device’s built-in voices. No Cohere rewrite is run here, and MP3 download needs the Streamlit backend. Tone changes the speaking pace and pitch only.</p>
+
+<section class="step" aria-labelledby="a">
+  <h2 id="a">Accessibility</h2>
+  <p class="hint">Turn on only what helps you.</p>
+  <div class="a11y">
+    <label><input type="checkbox" id="oGuide"> Audio guidance</label>
+    <label><input type="checkbox" id="oBig"> Larger text</label>
+    <label><input type="checkbox" id="oHc"> High contrast</label>
+    <label><input type="checkbox" id="oCalm"> Reduce motion</label>
+  </div>
+  <p class="hint" style="margin-top:10px">Keyboard: Tab moves forward, Shift+Tab back, Enter or Space selects.</p>
+</section>
+
+<section class="step" aria-labelledby="s1">
+  <h2 id="s1">1. Choose your language</h2>
+  <div class="grid" id="langs" role="group" aria-label="Language"></div>
+</section>
+
+<section class="step" aria-labelledby="s2">
+  <h2 id="s2">2. Add your content</h2>
+  <div class="tabs" role="tablist" aria-label="Input method">
+    <button class="card" role="tab" id="t-type" aria-selected="true" data-tab="type">⌨️ Type or paste</button>
+    <button class="card" role="tab" id="t-up" aria-selected="false" data-tab="up">📁 Upload</button>
+    <button class="card" role="tab" id="t-sp" aria-selected="false" data-tab="sp">🎤 Speak</button>
+  </div>
+  <div id="p-up" hidden>
+    <label class="drop" id="drop"><span style="font-size:2rem" aria-hidden="true">📁</span><br><b>Upload your document</b><br><span class="hint">TXT • PDF • DOCX supported · Drag and drop or click to browse</span>
+      <input type="file" id="file" accept=".txt,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Upload a TXT, PDF or DOCX document"></label>
+    <p class="status" id="fileStatus" role="status" aria-live="polite"></p>
+    <p class="hint">Scanned PDFs (images of text) need OCR, which isn’t available in this page.</p>
+  </div>
+  <div id="p-sp" hidden>
+    <button class="btn" id="mic" aria-pressed="false">🎤 Speak your content</button>
+    <p class="status" id="micStatus" role="status"></p>
+  </div>
+  <div class="row" id="samples" role="group" aria-label="Sample stories"></div>
+  <label for="txt" class="hint" style="display:block;margin-top:14px">Your text (you can edit it at any time)</label>
+  <textarea id="txt" placeholder="Type or paste your text here…"></textarea>
+  <div class="stats" aria-live="polite"><span id="stW">0 words</span><span id="stC">0 characters</span><span id="stT">0 min listening</span></div>
+</section>
+
+<section class="step" aria-labelledby="s3">
+  <h2 id="s3">3. Choose the mood</h2>
+  <div class="grid" id="tones" role="group" aria-label="Narration tone">
+    <button class="card" aria-pressed="true" data-t="neutral"><b>🔵 Neutral</b><small>Clear, steady pace</small></button>
+    <button class="card" aria-pressed="false" data-t="susp"><b>🎭 Suspenseful</b><small>Slower, lower pitch</small></button>
+    <button class="card" aria-pressed="false" data-t="insp"><b>✨ Inspiring</b><small>Brighter, livelier</small></button>
+  </div>
+</section>
+
+<section class="step" aria-labelledby="s4">
+  <h2 id="s4">4. Choose your narrator</h2>
+  <label for="voice" class="hint" style="display:block">Voices installed on this device for the selected language</label>
+  <select id="voice"></select>
+  <label for="rate" class="hint" style="display:block;margin-top:12px">Speed: <span id="rateV">1.0×</span></label>
+  <input type="range" id="rate" min="0.6" max="1.6" step="0.1" value="1">
+  <div class="row"><button class="btn alt" id="prev">▶️ Preview voice</button></div>
+  <p class="status" id="voiceMsg" role="status"></p>
+</section>
+
+<section class="step" aria-labelledby="s5">
+  <h2 id="s5">5. Listen</h2>
+  <div class="row">
+    <button class="btn" id="go">🎧 Bring my story to life</button>
+    <button class="btn alt" id="pause" disabled>⏸ Pause</button>
+    <button class="btn alt" id="stop" disabled>⏹ Stop</button>
+  </div>
+  <div class="prog" aria-hidden="true"><div id="bar"></div></div>
+  <p class="status" id="msg" role="status" aria-live="polite"></p>
+</section>
+<footer>Everyone should be able to experience information in the way that works best for them.</footer>
+</div>
+
+<script>
+(function(){
+var LANGS={en:{n:'English',s:'English',c:'en',d:'ltr',t:'Hello! This is a sample of your narrator voice.',g:'Please choose your language.'},
+kn:{n:'ಕನ್ನಡ',s:'Kannada',c:'kn',d:'ltr',t:'ನಮಸ್ಕಾರ! ಇದು ನಿಮ್ಮ ನಿರೂಪಕರ ಧ್ವನಿಯ ಮಾದರಿ.'},
+hi:{n:'हिंदी',s:'Hindi',c:'hi',d:'ltr',t:'नमस्ते! यह आपकी कथावाचक आवाज़ का नमूना है।'},
+ur:{n:'اردو',s:'Urdu',c:'ur',d:'rtl',t:'السلام علیکم! یہ آپ کے راوی کی آواز کا نمونہ ہے۔'}};
+var TONES={neutral:[1,1],susp:[.88,.8],insp:[1.06,1.15]};
+var $=function(i){return document.getElementById(i)};
+var lang='en',tone='neutral',playing=false,stopFlag=false,synth=window.speechSynthesis;
+
+function say(m){ if(!$('oGuide').checked||!synth||playing)return; synth.cancel(); var u=new SpeechSynthesisUtterance(m);u.lang='en';synth.speak(u);}
+function setMsg(id,t,cls){var e=$(id);e.textContent=t;e.className='status '+(cls||'');}
+
+// languages
+var lg=$('langs');
+Object.keys(LANGS).forEach(function(k){var b=document.createElement('button');b.className='card';b.setAttribute('aria-pressed',k==='en');b.dataset.k=k;
+ b.setAttribute('aria-label',LANGS[k].s);b.innerHTML='<b>'+LANGS[k].n+'</b><small>'+LANGS[k].s+'</small>';
+ b.onclick=function(){lang=k;[].forEach.call(lg.children,function(x){x.setAttribute('aria-pressed',x===b)});applyLang();say(LANGS[k].s+' selected. You can type text, upload a document, or speak your content.');};lg.appendChild(b);});
+var STORIES={
+en:[{i:"🔦",t:"The Lighthouse Keeper",m:"susp",x:"On a cold evening, an old lighthouse keeper named Arjun climbed the spiral stairs one last time. For forty years, his lamp had guided ships safely home. Tonight, a tiny fishing boat flickered far out in the storm. Arjun lit the lamp, and the whole sea glowed gold. By morning, every boat had reached the harbour."},
+{i:"✨",t:"A Small Step",m:"insp",x:"Meera could not run even one kilometre when she began. Every morning she walked a little further than the day before. Months passed, and her legs grew strong. On the day of the city marathon, she crossed the finish line with tears of joy. Great journeys begin with one small step."}],
+kn:[{i:"📖",t:"ಮಾಯಾ ಪುಸ್ತಕ",m:"neutral",x:"ಒಂದು ಊರಿನಲ್ಲಿ ರಾಮು ಎಂಬ ಪುಟ್ಟ ಹುಡುಗನಿದ್ದನು. ಅವನಿಗೆ ಪುಸ್ತಕಗಳೆಂದರೆ ತುಂಬಾ ಇಷ್ಟ. ಒಂದು ದಿನ ಅವನಿಗೆ ಹಳೆಯ ಗ್ರಂಥಾಲಯದಲ್ಲಿ ಒಂದು ಮಾಯಾ ಪುಸ್ತಕ ಸಿಕ್ಕಿತು. ಅದನ್ನು ತೆರೆದಾಗ ಕತೆಯ ಪಾತ್ರಗಳು ಜೀವಂತವಾಗಿ ಹೊರಬಂದವು. ಅಂದಿನಿಂದ ರಾಮುವಿನ ಪ್ರತಿದಿನವೂ ಒಂದು ಹೊಸ ಸಾಹಸವಾಯಿತು."},
+{i:"✨",t:"ಸ್ಫೂರ್ತಿಯ ಮಾತು",m:"insp",x:"ಶ್ರಮವೇ ಯಶಸ್ಸಿನ ಮೊದಲ ಮೆಟ್ಟಿಲು. ಪ್ರತಿದಿನ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಕಲಿತರೆ ದೋಡ್ಡ ಕನಸೂ ನನಸಾಗುತ್ತದೆ. ಸೋಲಿಗೆ ಹೆದರದೆ ಮುನ್ನಡೆಯುವವನೇ ನಿಜವಾದ ವಿಜೇತ."}],
+hi:[{i:"🔦",t:"पुरानी हवेली",m:"susp",x:"रात के सन्नाटे में गाँव की पुरानी हवेली से अजीब आवाज़ें आ रही थीं। अनु ने हिम्मत करके टॉर्च उठाई और सीढ़ियाँ चढ़ने लगी। ऊपर कमरे में एक पुराना संदूक खुला पड़ा था। उसके अंदर एक चिट्ठी थी, जिस पर अनु का ही नाम लिखा था।"},
+{i:"✨",t:"नई शुरुआत",m:"insp",x:"हर सुबह सूरज हमें एक नई शुरुआत का मौका देता है। छोटी-छोटी कोशिशें ही आगे चलकर बड़ी सफलता बनती हैं। विश्वास रखिए, आप जितना सोचते हैं, उससे कहीं ज़्यादा कर सकते हैं।"}],
+ur:[{i:"🔦",t:"پرانی حویلی",m:"susp",x:"رات کے سناٹے میں پرانی حویلی سے عجیب آوازیں آ رہی تھیں۔ علی نے ہمت کر کے ٹارچ اٹھائی اور سیڑھیاں چڑھنے لگا۔ اوپر کمرے میں ایک پرانا صندوق کھلا پڑا تھا۔ اس کے اندر ایک خط تھا جس پر علی ہی کا نام لکھا تھا۔"},
+{i:"✨",t:"نئی شروعات",m:"insp",x:"ہر صبح سورج ہمیں نئی شروعات کا موقع دیتا ہے۔ چھوٹی چھوٹی کوششیں ہی آگے چل کر بڑی کامیابی بنتی ہیں۔ یقین رکھیں، آپ جتنا سوچتے ہیں اس سے کہیں زیادہ کر سکتے ہیں۔"}]};
+function renderSamples(){var box=$('samples');box.innerHTML='';var l=document.createElement('span');l.className='hint';l.textContent='Try a sample story:';box.appendChild(l);
+ STORIES[lang].forEach(function(s){var b=document.createElement('button');b.className='btn alt';b.type='button';b.textContent=s.i+' '+s.t;
+  b.onclick=function(){$('txt').value=s.x;stats();var tb=document.querySelector('#tones [data-t="'+s.m+'"]');if(tb)tb.click();setMsg('msg','Sample story loaded. Press “Bring my story to life” to listen.','ok');say('Sample story loaded.');};box.appendChild(b);});}
+function applyLang(){renderSamples();var t=$('txt');t.dir=LANGS[lang].d;t.style.textAlign=LANGS[lang].d==='rtl'?'right':'left';t.lang=LANGS[lang].c;
+ t.style.fontFamily=lang==='ur'?'"Noto Nastaliq Urdu",serif':'';loadVoices();}
+
+// tabs
+[].forEach.call(document.querySelectorAll('[data-tab]'),function(b){b.onclick=function(){
+ [].forEach.call(document.querySelectorAll('[data-tab]'),function(x){x.setAttribute('aria-selected',x===b)});
+ $('p-up').hidden=b.dataset.tab!=='up';$('p-sp').hidden=b.dataset.tab!=='sp';
+ if(b.dataset.tab==='up')say('You can upload a text file.');};});
+
+// stats
+function stats(){var v=$('txt').value.trim();var w=v?v.split(/\s+/).length:0;
+ $('stW').textContent=w.toLocaleString()+' words';$('stC').textContent=v.length.toLocaleString()+' characters';
+ var m=w/150;$('stT').textContent=(m<1?(w?'under 1':'0'):'about '+Math.round(m))+' min listening';}
+$('txt').addEventListener('input',stats);
+
+// upload
+function readFileOld(f){ if(!f)return;
+ if(!/\.txt$/i.test(f.name)&&f.type!=='text/plain'){setMsg('msg','This file type is not supported here. Please upload a TXT file.','err');return;}
+ var r=new FileReader();r.onload=function(){var t=String(r.result||'').trim();
+  if(!t){setMsg('msg','We couldn’t extract readable text from this file.','err');return;}
+  $('txt').value=t;stats();setMsg('msg','Loaded '+f.name+'. Review the text below, then continue.','ok');say('Your file has been uploaded successfully.');};
+ r.onerror=function(){setMsg('msg','We couldn’t read this file.','err')};r.readAsText(f,'utf-8');}
+async function readFile(f){ if(!f)return;
+ var fail=function(m){setMsg('fileStatus','⚠️ '+m,'err')};
+ var ext=(f.name.split('.').pop()||'').toLowerCase();
+ if(['txt','pdf','docx'].indexOf(ext)<0){fail('This file type is not supported. Please upload TXT, PDF, or DOCX.');return;}
+ if(!f.size){fail('This file is empty. Please choose a file with content.');return;}
+ if(f.size>10485760){fail('This file is larger than 10 MB. Please upload a smaller file.');return;}
+ setMsg('fileStatus','⏳ Reading '+f.name+'…');
+ var t='';
+ try{
+  var buf=await f.arrayBuffer();
+  if(ext==='txt'){
+   try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){try{t=new TextDecoder('utf-16le',{fatal:true}).decode(buf)}catch(e2){fail('We couldn’t read this text file. Please save it as UTF-8 and try again.');return;}}
+  }else if(ext==='pdf'){
+   if(!window.pdfjsLib){fail('PDF support didn’t load. Check your connection and reload the page.');return;}
+   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+   try{
+    var pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise,pages=[];
+    for(var p=1;p<=pdf.numPages;p++){var c=await (await pdf.getPage(p)).getTextContent();
+     pages.push(c.items.map(function(i){return i.str+(i.hasEOL?'\n':' ')}).join('').replace(/[ \t]+/g,' ').trim());}
+    t=pages.filter(Boolean).join('\n\n');
+   }catch(e){
+    if(e&&e.name==='PasswordException'){fail('This PDF is password-protected. Please remove the password and try again.');}
+    else{fail('This PDF looks corrupted or couldn’t be opened. Please try another file.');}
+    return;}
+   if(!t.trim()){fail('We couldn’t extract readable text from this PDF. It may contain scanned images, which need OCR.');return;}
+  }else{
+   if(!window.mammoth){fail('DOCX support didn’t load. Check your connection and reload the page.');return;}
+   try{t=(await mammoth.extractRawText({arrayBuffer:buf})).value}catch(e){fail('This Word document looks corrupted or couldn’t be opened. Please make sure it is a .docx file.');return;}
+  }
+ }catch(e){fail('We couldn’t read this file. Please try another one.');return;}
+ t=t.replace(/^\uFEFF/,'').replace(/\u0000/g,'').trim();
+ if(!t){fail('This file is empty or has no readable text. Please choose another file.');return;}
+ $('txt').value=t;stats();
+ var fs=$('fileStatus');fs.className='status ok';fs.textContent='';
+ [['📄 '+f.name],['✅ Upload successful'],['📝 Text extracted successfully. Review and edit it below.']].forEach(function(x,i){if(i)fs.appendChild(document.createElement('br'));fs.appendChild(document.createTextNode(x[0]))});
+ say('Your file has been uploaded successfully.');
+}
+$('file').onchange=function(e){readFile(e.target.files[0]);e.target.value=''};
+var dz=$('drop');['dragover','dragenter'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add('over')})});
+['dragleave','drop'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove('over')})});
+dz.addEventListener('drop',function(e){readFile(e.dataTransfer.files[0])});
+
+// speech to text
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,listening=false;
+$('mic').onclick=function(){
+ if(!SR){setMsg('micStatus','Speech input isn’t supported in this browser. Try Chrome or Safari, or type instead.','err');return;}
+ if(listening){rec.stop();return;}
+ rec=new SR();rec.lang={en:'en-IN',kn:'kn-IN',hi:'hi-IN',ur:'ur-PK'}[lang];rec.interimResults=false;rec.continuous=true;
+ rec.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';
+  var ta=$('txt');ta.value=(ta.value?ta.value+' ':'')+t.trim();stats();};
+ rec.onend=function(){listening=false;$('mic').setAttribute('aria-pressed','false');$('mic').textContent='🎤 Speak your content';setMsg('micStatus','📝 Your words have been captured. You can edit them below.','ok');};
+ rec.onerror=function(e){setMsg('micStatus','Microphone problem: '+e.error+'. Check your browser’s microphone permission.','err')};
+ rec.start();listening=true;$('mic').setAttribute('aria-pressed','true');$('mic').textContent='⏹ Stop listening';setMsg('micStatus','🔴 Listening… speak naturally.');};
+
+// tone
+[].forEach.call($('tones').children,function(b){b.onclick=function(){tone=b.dataset.t;[].forEach.call($('tones').children,function(x){x.setAttribute('aria-pressed',x===b)});};});
+
+// voices
+function loadVoices(){if(!synth){setMsg('voiceMsg','Your browser doesn’t support speech output.','err');return;}
+ var all=synth.getVoices(),code=LANGS[lang].c,vs=all.filter(function(v){return v.lang.toLowerCase().replace('_','-').split('-')[0]===code});
+ var sel=$('voice');sel.innerHTML='';
+ vs.forEach(function(v,i){var o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});
+ if(!vs.length){var o=document.createElement('option');o.textContent='No voice available';sel.appendChild(o);
+  setMsg('voiceMsg','No '+LANGS[lang].s+' voice is installed on this device. Add one in your device’s speech settings, then reload.','err');}
+ else setMsg('voiceMsg',vs.length+' voice'+(vs.length>1?'s':'')+' available.','ok');
+ $('prev').disabled=$('go').disabled=!vs.length;}
+if(synth){synth.onvoiceschanged=loadVoices;}
+$('rate').oninput=function(){$('rateV').textContent=Number($('rate').value).toFixed(1)+'×'};
+function voice(){var n=$('voice').value;return synth.getVoices().filter(function(v){return v.name===n})[0]}
+function utter(t,pr){var u=new SpeechSynthesisUtterance(t);var v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang=LANGS[lang].c;
+ u.rate=Number($('rate').value)*pr[0];u.pitch=pr[1];return u}
+var REFS=[];$('prev').onclick=function(){synth.cancel();var u=utter(LANGS[lang].t,TONES.neutral);u.volume=1;REFS.push(u);u.onerror=function(e){if(e.error!=='interrupted'&&e.error!=='canceled')setMsg('voiceMsg','This voice couldn’t play ('+e.error+'). Try another voice.','err')};setTimeout(function(){try{synth.resume()}catch(x){}synth.speak(u)},150)};
+
+// chunking
+function chunks(t,max){var parts=t.replace(/\r/g,'').split(/(?<=[.!?।۔؟])\s+|\n+/),out=[],cur='';
+ parts.forEach(function(p){p=p.trim();if(!p)return;
+  while(p.length>max){var cut=p.lastIndexOf(' ',max);if(cut<1)cut=max;if(cur){out.push(cur);cur=''}out.push(p.slice(0,cut));p=p.slice(cut).trim()}
+  if((cur+' '+p).length>max){out.push(cur);cur=p}else cur=cur?cur+' '+p:p});
+ if(cur)out.push(cur);return out}
+
+function done(m){playing=false;$('go').disabled=false;$('pause').disabled=$('stop').disabled=true;$('pause').textContent='⏸ Pause';setMsg('msg',m,'ok')}
+$('go').onclick=function(){
+ var t=$('txt').value.trim();
+ if(!t){setMsg('msg','Please enter or upload some content first.','err');return;}
+ synth.cancel();var parts=chunks(t,220),i=0;stopFlag=false;playing=true;
+ $('go').disabled=true;$('pause').disabled=$('stop').disabled=false;
+ (function next(){ if(stopFlag)return; if(i>=parts.length){$('bar').style.width='100%';done('🎉 Your story is ready to be heard!');return;}
+  $('bar').style.width=Math.round(i/parts.length*100)+'%';
+  setMsg('msg','🎙️ Giving your words a voice… part '+(i+1)+' of '+parts.length);
+  var u=utter(parts[i],TONES[tone]),t0=0,started=false;REFS.push(u);u.volume=1;
+  u.onstart=function(){started=true;t0=Date.now()};
+  u.onend=function(){if(stopFlag)return;if(!started||(Date.now()-t0<120&&parts[i].length>25)){done('⚠️ The browser finished instantly without playing sound. Check that this tab and your device are not muted, pick a different voice in step 4, then try again.');$('msg').className='status err';return;}i++;REFS.length=0;next()};
+  u.onerror=function(e){if(stopFlag||e.error==='interrupted'||e.error==='canceled')return;done('Something went wrong while speaking ('+e.error+'). Try another voice and press the button again.');$('msg').className='status err'};
+  setTimeout(function(){if(stopFlag)return;try{synth.resume()}catch(x){}synth.speak(u)},i?0:150);})();};
+$('pause').onclick=function(){if(synth.paused){synth.resume();$('pause').textContent='⏸ Pause'}else{synth.pause();$('pause').textContent='▶️ Resume'}};
+$('stop').onclick=function(){stopFlag=true;synth.cancel();$('bar').style.width='0';done('Stopped.')};
+
+// accessibility toggles
+$('oBig').onchange=function(){document.documentElement.classList.toggle('big',this.checked)};
+$('oHc').onchange=function(){document.body.classList.toggle('hc',this.checked)};
+$('oCalm').onchange=function(){document.body.classList.toggle('calm',this.checked)};
+$('oGuide').onchange=function(){if(this.checked)say('Welcome to EchoVerse. Please choose your language.')};
+
+applyLang();stats();
+})();
+</script>
+</body>
+</html>
